@@ -1,28 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Image Gallery</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <h1>Online Image Gallery</h1>
+    <h1>Image Gallery</h1>
 
-  <div class="gallery">
-    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" onclick="openImage(this.src)">
-    <img src="https://images.unsplash.com/photo-1493244040629-496f6d136cc3" onclick="openImage(this.src)">
-    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470" onclick="openImage(this.src)">
-    <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b" onclick="openImage(this.src)">
-    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" onclick="openImage(this.src)">
-  </div>
+    <div class="buttons">
+        <button onclick="filterSelection('all')">All</button>
+        <button onclick="filterSelection('flower')">Flowers</button>
+        <button onclick="filterSelection('rose')">Roses</button>
+    </div>
 
-  <!-- Lightbox -->
-  <div id="lightbox" onclick="closeImage()">
-    <img id="lightbox-img">
-  </div>
+    <div class="gallery">
 
-  <script src="script.js"></script>
+        <div class="image flower">
+            <img src="images/1-1771070123266.webp" onclick="openLightbox(0)">
+        </div>
+
+        <div class="image flower">
+            <img src="images/109882.avif" onclick="openLightbox(1)">
+        </div>
+
+        <div class="image rose">
+            <img src="images/buy-flowers-online-in-india.jpg" onclick="openLightbox(2)">
+        </div>
+
+        <div class="image flower">
+            <img src="images/images.jpeg" onclick="openLightbox(3)">
+        </div>
+
+        <div class="image rose">
+            <img src="images/Small-Red-Roses-Bunch_1c573a1e-aeb5-485f-be61-73f96b3f3a33.webp" onclick="openLightbox(4)">
+        </div>
+
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+
+        <span class="close" onclick="closeLightbox()">&times;</span>
+
+        <button class="prev" onclick="prevImage()">❮</button>
+
+        <img id="lightbox-img">
+
+        <button class="next" onclick="nextImage()">❯</button>
+
+    </div>
+
+<script src="script.js"></script>
+
 </body>
 </html>
